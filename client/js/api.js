@@ -1,13 +1,11 @@
-import { APIKEY, BASEURL } from './config.js';
+import { BASEURL } from './config.js';
 
 // --------------------
 // GET GENERAL NEWS
 // --------------------
 export const getAPIData = async () => {
   try {
-    const res = await fetch(
-      `${BASEURL}/top-headlines?country=us&category=general&apiKey=${APIKEY}`
-    );
+    const res = await fetch(`${BASEURL}/general`);
 
     const data = await res.json();
 
@@ -28,9 +26,7 @@ export const getAPIData = async () => {
 // --------------------
 export const getAPICategories = async (category) => {
   try {
-    const res = await fetch(
-      `${BASEURL}/top-headlines?country=us&category=${category}&apiKey=${APIKEY}`
-    );
+    const res = await fetch(`${BASEURL}/category/${category}`);
 
     const data = await res.json();
 
@@ -51,9 +47,7 @@ export const getAPICategories = async (category) => {
 // --------------------
 export const searchNewsAPI = async (keyword) => {
   try {
-    const res = await fetch(
-      `${BASEURL}/everything?q=${keyword}&pageSize=20&apiKey=${APIKEY}`
-    );
+    const res = await fetch(`${BASEURL}/search?q=${encodeURIComponent(keyword)}`);
 
     const data = await res.json();
 
