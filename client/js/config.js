@@ -1,1 +1,1 @@
-export const BASEURL = "https://#.onrender.com/api";
+export const BASEURL = "https://news-exploration-backend.onrender.com/api";
