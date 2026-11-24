@@ -38,7 +38,20 @@ function RenderNews(newsData) {
 // --- 3. News Loading & Search Logic ---
 export async function loadNews() {
     try {
-        newsWrapper.innerHTML = '<p class="status">Loading latest news...</p>';
+        for (let i = 0; i < 3; i++) {
+            newsWrapper.insertAdjacentHTML("beforeend", `
+                <div class="news-container">
+                    <div class="news-leading">
+                        <div class="loading-image"></div>
+                    </div>
+                    <div class="news-description">
+                        <span class="loading-date"></span>
+                        <article class="loading-title"></article>
+                        <p class="loading-description"></p>
+                    </div>
+                </div>
+            `);
+        }
         const data = await getAPIData();
         RenderNews(data.articles); 
     } catch (error) {
